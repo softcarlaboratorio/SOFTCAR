@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Softcar - Laboratorio Automotriz</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #111; color: #fff; margin:0; }
+.verde { color: #39ff14; }
+.turquesa { color: #1abc9c; }
+
+/* Header */
+header { background-color: #000; padding: 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50; }
+nav a { color: #fff; margin-left: 20px; text-decoration: none; font-weight: 600; transition: 0.3s; }
+nav a:hover { color: #39ff14; }
+
+/* Portada */
+#portada { background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://ms-group.pl/wp-content/uploads/2020/11/4.jpg') center/cover no-repeat; height:100vh; display:flex; justify-content:center; align-items:center; text-align:center; padding:0 20px; }
+#portada h1 { font-size:3.5rem; color:#39ff14; margin-bottom:15px; text-shadow:0 0 20px #39ff14; }
+#portada p { font-size:1.3rem; color:#ccc; text-shadow:0 0 10px #1abc9c; margin-bottom:30px; }
+.btn-inicio { margin-top: 30px; padding: 12px 24px; background-color: #39ff14; color: #000; font-weight: 700; border-radius: 12px; transition: 0.3s; box-shadow: 0 0 15px #39ff14; }
+.btn-inicio:hover { background-color: #32e10c; box-shadow: 0 0 25px #32e10c; }
+
+/* Secciones */
+.seccion { display: none; padding: 60px 20px; max-width: 1200px; margin: auto; } 
+.seccion.active { display: block; }
+.seccion h2 { font-size: 2.5rem; color: #1abc9c; text-align: center; margin-bottom: 40px; text-shadow: 0 0 10px #1abc9c; }
+.seccion p { font-size: 1.1rem; text-align: center; color: #ccc; max-width: 900px; margin: 10px auto; }
+
+/* Servicios */
+.servicios-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; max-width: 1200px; margin: auto; }
+.servicio { background-color: #111; border: 2px solid #39ff14; border-radius: 12px; padding: 30px 20px; text-align: center; transition: transform 0.3s, box-shadow 0.3s; cursor:pointer; }
+.servicio:hover { transform: translateY(-8px); box-shadow: 0 0 25px #39ff14, 0 0 20px #1abc9c; }
+.servicio .icono { font-size: 2.5rem; margin-bottom: 15px; color: #1abc9c; text-shadow: 0 0 10px #1abc9c; }
+.servicio h3 { font-size: 1.3rem; margin-bottom: 10px; color: #39ff14; }
+.servicio p { font-size: 1rem; color: #ccc; }
+
+/* Soporte Niveles */
+.soporte-niveles { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; max-width:1000px; margin:auto; }
+.soporte-niveles div { border:2px solid #39ff14; border-radius:12px; padding:20px; text-align:center; }
+.soporte-niveles h3 { color:#39ff14; margin-bottom:10px; }
+.soporte-niveles p { color:#ccc; margin-bottom:15px; }
+.soporte-niveles .btn-comprar { background:#1abc9c; color:#000; font-weight:600; padding:8px 16px; border-radius:8px; display:inline-block; text-decoration:none; transition:0.3s; box-shadow:0 0 10px #1abc9c; }
+.soporte-niveles .btn-comprar:hover { background:#17a589; box-shadow:0 0 20px #17a589; }
+
+/* Filtros y catálogo */
+.filtros { max-width: 1200px; margin: auto; display: flex; justify-content: space-between; align-items: center; padding: 20px; flex-wrap: wrap; gap: 10px; }
+.filtros input, .filtros select { padding: 10px 14px; border-radius: 6px; border: none; font-size: 1rem; background-color: #000; color: #39ff14; box-shadow: 0 0 10px #39ff14; }
+.filtros input::placeholder { color: #ccc; }
+
+/* Botones flotantes */
+.btn-whatsapp { position: fixed; bottom: 20px; right: 20px; background: #25d366; color: #fff; font-size: 2rem; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 50%; box-shadow: 0 0 20px #25d366; transition: 0.3s; z-index: 1000; }
+.btn-whatsapp:hover { transform: scale(1.1); box-shadow: 0 0 30px #25d366; }
+.btn-ayuda { position: fixed; bottom: 110px; right: 20px; background: #1abc9c; color: #000; font-size: 1.5rem; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 50%; cursor: pointer; box-shadow: 0 0 15px #1abc9c; transition: 0.3s; z-index: 1000; }
+.popup-ayuda { display: none; position: fixed; bottom: 160px; right: 20px; background: #000; border: 2px solid #39ff14; border-radius: 12px; padding: 20px; width: 280px; color: #fff; box-shadow: 0 0 20px #1abc9c; z-index: 1100; }
+.popup-ayuda h3 { color: #39ff14; margin-bottom: 10px; }
+.popup-ayuda button { margin-top: 10px; padding: 8px 16px; background: #1abc9c; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+.popup-ayuda button:hover { background: #17a589; }
+.popup-ayuda.activo { display: block; }
+
+/* Contacto */
+#contacto { padding:50px 20px; text-align:center; }
+#contacto h2 { font-size:2rem; color:#39ff14; margin-bottom:20px; }
+.contacto-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:1200px; margin:auto; }
+.contacto-grid iframe { width:100%; height:350px; border:0; border-radius:12px; box-shadow:0 0 15px #1abc9c; }
+.contacto-grid form { background:#111; padding:20px; border-radius:12px; border:2px solid #1abc9c; text-align:left; }
+.contacto-grid form input, .contacto-grid form textarea { width:100%; padding:10px; margin:10px 0; border:none; border-radius:6px; background:#000; color:#39ff14; box-shadow:0 0 8px #1abc9c; }
+.contacto-grid form button { padding:10px 20px; background:#39ff14; color:#000; font-weight:bold; border:none; border-radius:8px; cursor:pointer; transition:0.3s; }
+.contacto-grid form button:hover { background:#32e10c; box-shadow:0 0 20px #39ff14; }
+.social-icons { margin-top:20px; }
+.social-icons a { margin:0 8px; font-size:1.5rem; padding:10px; border-radius:50%; color:#fff; justify-content: center; }
+.social-icons a.facebook { background:#1877f2; }
+.social-icons a.instagram { background:#e4405f; }
+.social-icons a.tiktok { background:#000; border:1px solid #fff; }
+.social-icons a.whatsapp { background:#25d366; }
+
+/* Botones flotantes */
+.floating { position:fixed; right:20px; bottom:20px; display:flex; flex-direction:column; gap:10px; z-index:200; }
+.floating a { width:50px; height:50px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.5rem; transition:0.3s; box-shadow:0 0 10px #000; }
+.floating a:hover { transform:scale(1.1); }
+.floating .whatsapp { background:#25d366; }
+.floating .facebook { background:#1877f2; }
+.floating .instagram { background:#e4405f; }
+.floating .tiktok { background:#000; border:1px solid #fff; }
+.floating .ayuda { background:#39ff14; color:#000; }
+
+/* Banner */
+.banner { background: url('https://frankfurt.apollo.olxcdn.com/v1/files/jg6g3pc93h5x2-BG/image;s=1024x683') center/cover no-repeat; height: 50vh; display:flex; justify-content:center; align-items:center; text-align:center; position:relative; color:#fff; }
+.banner::after { content:""; position:absolute; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.4); z-index:1; }
+.banner > div { position:relative; z-index:2; }
+.banner h1 { font-size:3rem; color:#39ff14; text-shadow:0 0 15px #39ff14, 0 0 25px #1abc9c; }
+.banner p { font-size:1.2rem; margin-top:15px; color:#fff; max-width:700px; margin:auto; text-shadow:0 0 5px #000; }
+.btn-suscripcion { display:inline-block; padding:10px 20px; background:#1abc9c; color:#000; border-radius:8px; font-weight:600; text-decoration:none; box-shadow:0 0 15px #1abc9c; transition:0.3s; z-index:10; }
+.btn-suscripcion:hover { background:#17a589; box-shadow:0 0 25px #39ff14; cursor:pointer; }
+
+/* Globos flotantes */
+.burbujas { position:fixed; top:0; left:0; width:100%; height:100%; overflow:hidden; z-index:0; }
+.burbuja { position:absolute; bottom:-150px; background:rgba(57,255,20,0.2); border-radius:50%; animation: subir 20s linear infinite; }
+@keyframes subir { 0%{ transform:translateY(0) scale(1); opacity:1;} 100%{ transform:translateY(-120vh) scale(1.5); opacity:0;} }
+
+/* Footer */
+footer { 
+  background-color: #000; 
+  padding: 40px 20px; 
+  text-align: center; 
+}
+
+.social-icons a { 
+  color: #fff; 
+  margin: 0 10px; 
+  font-size: 1.5rem; 
+  transition: 0.3s; 
+  padding: 12px;           /* espacio dentro del círculo */
+  border-radius: 50%;       /* hace el icono redondo */
+  display: inline-flex;      /* centra el icono dentro del círculo */
+  justify-content: center;
+  align-items: center;
+  background-color: #111;    /* opcional: fondo negro para destacar */
+}
+
+.social-icons a:hover { 
+  color: #39ff14; 
+  box-shadow: 0 0 10px #39ff14; /* efecto brillante al pasar el mouse */
+}
+
+
+@media (max-width:768px){ #portada h1{font-size:2rem;} .seccion h2{font-size:2rem;} }
+</style>
+</head>
+<body>
+
+<header style="display: flex; align-items: center; justify-content: space-between; padding: 10px 20px; background-color: #111; color: white;">
+  <!-- Logo -->
+  <img src="https://i.ibb.co/cKQRMxm3/logo-correcto-1.png" alt="Softcar Logo" style="height: 50px;">
+  
+<nav>
+<a href="#inicio" onclick="window.scrollTo({ top: 0, behavior: 'smooth' });">INICIO</a>
+<a href="#servicios" onclick="mostrarSeccion('servicios')">SERVICIOS</a>
+<a href="#contacto" onclick="mostrarSeccion('contacto')">CONTACTO</a>
+</nav>
+</header>
+
+<!-- Portada -->
+<section id="portada">
+<div style="text-align:center;">
+<h1><B>LABORATORIO AUTOMOTRIZ</B></h1>
+<p>Especialistas en diagnóstico, programación y soluciones automotrices.</p>
+<br>
+<a href="#" class="btn-inicio" onclick="mostrarSeccion('servicios')">Ver Servicios</a>
+</div>
+</section>
+
+<!-- Servicios -->
+<section id="servicios" class="seccion">
+<h2><B>SERVICIOS</B></h2>
+<div class="servicios-grid">
+  <div class="servicio">
+    <i class="fas fa-laptop-code icono"></i>
+    <h3><B>DIAGNÓSTICO AVANZADO</B></h3>
+    <p>Escaneo profesional con equipos de última generación y pruebas en banco.</p>
+<a href="https://wa.me/593959235294?text=Estoy%20interesado%20en%20el%20Diagnóstico%20Avanzado" target="_blank" style="display:inline-block; padding:10px 20px; background-color:#40E0D0; color:white; border-radius:5px; text-decoration:none;"><b>Solicitar</b></a>
+  </div>
+  <div class="servicio">
+    <i class="fas fa-microchip icono"></i>
+    <h3><B>PROGRAMACIÓN DE ECUS</B></h3>
+    <p>Lectura, escritura y clonación de unidades de motor y transmisión.</p>
+ <a href="https://wa.me/593959235294?text=Estoy%20interesado%20en%20la%20Programación%20de%20Ecus" target="_blank" style="display:inline-block; padding:10px 20px; background-color:#40E0D0; color:white; border-radius:5px; text-decoration:none;"><b>Solicitar</b></a>
+  </div>
+  <div class="servicio">
+    <i class="fas fa-tools icono"></i>
+    <h3><B>REPARACIÓN ELECTRÓNICA</B></h3>
+    <p>Soluciones para módulos dañados, reparación de placas y sensores.</p>
+ <a href="https://wa.me/593959235294?text=Estoy%20interesado%20en%20la%20Reparación%20Electrónica" target="_blank" style="display:inline-block; padding:10px 20px; background-color:#40E0D0; color:white; border-radius:5px; text-decoration:none;"><b>Solicitar</b></a>
+  </div>
+  <div class="servicio">
+  <i class="fa-solid fa-file icono"></i>
+  <h3><B>INFORMACIÓN TÉCNICA</B></h3>
+  <p>Acceso a diagramas eléctricos multimarca y a la carpeta compartida en Dropbox por 30 Días. </p>
+  <p><strong>Precio:</strong> 59.99 USD</p>
+  <a href="https://wa.me/593959235294?text=Estoy%20interesado%20en%20la%20Información%20Técnica" 
+     target="_blank" 
+     style="display:inline-block; padding:10px 20px; background-color:#40E0D0; color:white; font-weight:bold; border-radius:5px; text-decoration:none; transition:0.3s;">
+     <b>Solicitar</b>
+  </a>
+</div>
+
+  <div class="servicio">
+    <i class="fas fa-gauge-high icono"></i>
+    <h3><B>CHIPTUNING & OPTIMIZACIÓN</B></h3>
+    <p>Reprogramación de potencia y consumo: Stage 1, 2 y 3.</p>
+ <a href="https://wa.me/593990236045?text=Estoy%20interesado%20en%20los%20Archivos%20Chiptuning" target="_blank" style="display:inline-block; padding:10px 20px; background-color:#40E0D0; color:white; border-radius:5px; text-decoration:none;"><b>Solicitar</b></a>
+  </div>
+  <div class="servicio">
+    <i class="fas fa-chalkboard-teacher icono"></i>
+    <h3><B>CAPACITACIÓN</B></h3>
+    <p>Cursos presenciales y online en diagnóstico, programación y chiptuning.</p>
+   <a href="https://wa.me/593959235294?text=Estoy%20interesado%20en%20la%20Capacitación" target="_blank" style="display:inline-block; padding:10px 20px; background-color:#40E0D0; color:white; border-radius:5px; text-decoration:none;"><b>Solicitar</b></a>
+</div>
+  <div class="servicio">
+    <i class="fas fa-shopping-cart icono"></i>
+    <h3><B>VENTA DE EQUIPOS</B></h3>
+    <p>Escáneres, programadores y accesorios con asesoría personalizada.</p>
+  <a href="https://wa.me/593959235294?text=Estoy%20interesado%20en%20la%20Venta%20de%20Equipos" target="_blank" style="display:inline-block; padding:10px 20px; background-color:#40E0D0; color:white; border-radius:5px; text-decoration:none;"><b>Solicitar</b></a>
+</div>
+  <div class="servicio" onclick="mostrarSeccion('soporte-detalle')">
+    <i class="fas fa-headset icono"></i>
+    <h3><B>SOPORTE</B></h3>
+    <p>Asistencia profesional para todos nuestros equipos y servicios.</p>
+  </div>
+</div>
+</section>
+
+<!-- Soporte detalle -->
+<section id="soporte-detalle" class="seccion">
+<h2><B>SOPORTE - SELECIONA TU NIVEL</B></h2>
+<div class="soporte-niveles">
+<div style="display:flex; flex-wrap:wrap; gap:20px; justify-content:center; font-family:Arial, sans-serif;">
+
+  <!-- Básico -->
+  <div style="text-align:center; border:1px solid #ccc; border-radius:8px; padding:15px; width:250px; display:flex; flex-direction:column; justify-content:space-between; min-height:480px;">
+    <h3><B>BÁSICO</B></h3>
+    <div style="text-align:center; margin:20px 0; background-color:#40E0D0; display:inline-block; padding:20px; border-radius:8px;">
+      <img src="https://cdn-icons-png.flaticon.com/512/78/78925.png" 
+           alt="Imagen OBDII" 
+           style="width:200px; height:200px; object-fit:cover; border:1px solid #ccc; border-radius:4px;" />
+    </div>
+    <p>Soporte remoto de 1 hora. Incluye asistencia por anydesk y chat.<br>Precio: $29.99</p>
+    <a href="https://wa.me/593959235294?text=Estoy%20interesado%20en%20el%20Soporte%20Básico" target="_blank" style="display:inline-block; padding:10px 20px; background-color:#40E0D0; color:white; border-radius:5px; text-decoration:none;"><b>Solicitar</b></a>
+  </div>
+
+  <!-- PLUS -->
+  <div style="text-align:center; border:1px solid #ccc; border-radius:8px; padding:15px; width:250px; display:flex; flex-direction:column; justify-content:space-between; min-height:480px;">
+    <h3><B>PLUS</B></h3>
+    <div style="text-align:center; margin:10px 0; background-color:#32CD32; display:inline-block; padding:10px; border-radius:8px;">
+      <img src="https://cdn-icons-png.flaticon.com/512/4257/4257483.png" 
+           alt="Imagen OBDII" 
+           style="width:200px; height:200px; object-fit:cover; border:1px solid #ccc; border-radius:4px;" />
+    </div>
+    <p>Soporte remoto de 2 horas + asistencia telefónica. Incluye diagnóstico remoto.<br>Precio: $59.99</p>
+    <a href="https://wa.me/593959235294?text=Estoy%20interesado%20en%20el%20Soporte%20Plus" target="_blank" style="display:inline-block; padding:10px 20px; background-color:#32CD32; color:white; border-radius:5px; text-decoration:none;"><b>Solicitar</b></a>
+  </div>
+
+  <!-- Avanzado -->
+  <div style="text-align:center; border:1px solid #ccc; border-radius:8px; padding:15px; width:250px; display:flex; flex-direction:column; justify-content:space-between; min-height:480px;">
+    <h3><B>AVANZADO</B></h3>
+    <div style="text-align:center; margin:10px 0; background-color:#FFD700; display:inline-block; padding:10px; border-radius:8px;">
+      <img src="https://cdn-icons-png.flaticon.com/512/6351/6351751.png" 
+           alt="Imagen OBDII" 
+           style="width:300px; height:200px; object-fit:cover; border:1px solid #ccc; border-radius:4px;" />
+    </div>
+    <ul>
+  <li><strong>Soporte completo 3 horas</strong><br>Incluye acceso al Dropbox,preguntas por chat, asistencia remota y diagnóstico remotor. Ideal para talleres.</li>
+  <li><strong>Precio:</strong> $89.99</li>
+</ul>
+
+    <a href="https://wa.me/593959235294?text=Estoy%20interesado%20en%20el%20Soporte%20Avanzado" target="_blank" style="display:inline-block; padding:10px 20px; background-color:#FFD700; color:white; border-radius:5px; text-decoration:none;"><b>Solicitar</b></a>
+  </div>
+
+</div>
+
+
+</div>
+</section>
+
+
+<!-- CONTACTO -->
+<section id="contacto" class="seccion" style="padding:60px 20px;">
+  <h2 style="text-align:center; color:#1abc9c; text-shadow:0 0 10px #39ff14; margin-bottom:40px;"><b>CONTACTO</b></h2>
+  <p style="text-align:center; margin-bottom:40px; color:#fff;">Ubícanos o escríbenos directamente por WhatsApp o envíanos un mensaje.</p>
+
+  <div style="display:flex; flex-wrap:wrap; gap:30px; max-width:1200px; margin:auto;">
+
+   
+    <!-- Formulario -->
+    <div style="flex:1; min-width:300px;">
+      <form id="whatsappForm" style="background:#111; padding:30px; border-radius:12px; box-shadow:0 0 25px #1abc9c; color:#fff;">
+        <label for="name" style="display:block; margin-bottom:5px; font-weight:600; color:#39ff14;">Nombre:</label>
+        <input type="text" id="name" placeholder="Tu nombre" required style="width:100%; padding:12px; margin-bottom:20px; border-radius:8px; border:2px solid #39ff14; background:#222; color:#fff;">
+
+        <label for="celular" style="display:block; margin-bottom:5px; font-weight:600; color:#39ff14;">Celular:</label>
+        <input type="tel" id="celular" placeholder="9 o 10 dígitos" required style="width:100%; padding:12px; margin-bottom:20px; border-radius:8px; border:2px solid #39ff14; background:#222; color:#fff;">
+
+        <label for="mensaje" style="display:block; margin-bottom:5px; font-weight:600; color:#39ff14;">Mensaje:</label>
+        <textarea id="mensaje" placeholder="Tu mensaje" rows="4" style="width:100%; padding:12px; margin-bottom:20px; border-radius:8px; border:2px solid #39ff14; background:#222; color:#fff;"></textarea>
+
+        <button type="submit" 
+  style="width:100%; padding:12px; background:#25D366; color:#fff; font-weight:bold; border:none; border-radius:8px; cursor:pointer; transition:0.3s; box-shadow:0 0 10px #25D366;">
+  ENVIAR
+</button>
+
+      </form>
+    </div>
+
+    <!-- Mapa -->
+    <div style="flex:1; min-width:300px; display:flex; justify-content:center; align-items:center;">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!3m2!1ses!2sec!4v1757368450503!5m2!1ses!2sec!6m8!1m7!1srcsDjJ8epaSv0qZCZf1kLA!2m2!1d-3.45410661514047!2d-79.97308046702342!3f8.879202!4f0!5f0.7820865974627469c" 
+        width="100%" 
+        height="450" 
+        style="border:0; border-radius:12px;" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Ubicación Softcar Laboratorio Automotriz">
+      </iframe>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  
+<!-- Redes flotantes -->
+<div class="social-icons">
+    <a href="https://www.facebook.com/p/SoftCar-61573758415673/" class="facebook"><i class="fab fa-facebook"></i></a>
+    <a href="https://www.instagram.com/softcar.file.serv/?hl=en" class="instagram"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.tiktok.com/@softcar.file.serv" class="tiktok"><i class="fab fa-tiktok"></i></a>
+    <a href="https://wa.me/593959235294" class="whatsapp"><i class="fab fa-whatsapp"></i></a>
+  </div>
+
+</footer>
+
+
+<footer>
+  <p>© 2025 Softcar Laboratorio Automotriz | Todos los derechos reservados</p>
+</footer>
+
+<!-- Botones flotantes -->
+<div class="floating">
+  <a href="https://wa.me/593959235294" class="whatsapp"><i class="fab fa-whatsapp"></i></a>
+  <a href="https://www.facebook.com/p/SoftCar-61573758415673/" class="facebook"><i class="fab fa-facebook"></i></a>
+  <a href="https://www.instagram.com/softcar.file.serv/?hl=en" class="instagram"><i class="fab fa-instagram"></i></a>
+  <a href="https://www.tiktok.com/@softcar.file.serv" class="tiktok"><i class="fab fa-tiktok"></i></a>
+  <a href="#contacto" class="ayuda"><i class="fas fa-headset"></i></a>
+</div>
+
+<!-- Popup de ayuda -->
+<div id="popup-ayuda" class="popup-ayuda">
+  <h3>¿Necesitas ayuda?</h3>
+  <p>Puedes contactarnos por WhatsApp para asistencia inmediata o escribirnos tus dudas.</p>
+  
+   <b><a href="https://wa.me/593959235294" target="_blank" class="btn-comprar" 
+     style="display:block; text-align:center; margin-top:10px; padding:10px; background:#25D366; color:white; border-radius:5px; text-decoration:none;">
+    Contactar WhatsApp
+  </a></b>
+
+  <button onclick="toggleAyuda()" style="margin-top:10px;">Cerrar</button>
+</div>
+
+<script>
+// Navegación de secciones
+function mostrarSeccion(id) {
+  document.querySelectorAll('.seccion').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// Scroll al grid de módulos
+function scrollToModulo() {
+  mostrarSeccion('modulos');
+  document.querySelector('.modulos-grid').scrollIntoView({behavior:'smooth'});
+}
+
+// Modal detalle
+function abrirModal(titulo, texto) {
+  document.getElementById('modal-title').innerText = titulo;
+  document.getElementById('modal-text').innerText = texto;
+  document.getElementById('modal').classList.add('active');
+}
+function cerrarModal() { document.getElementById('modal').classList.remove('active'); }
+
+// Popup ayuda
+function toggleAyuda() { document.getElementById('popup-ayuda').classList.toggle('show'); }
+document.querySelector('.floating .ayuda').addEventListener('click', function(e){
+    e.preventDefault();
+    toggleAyuda();
+});
+
+function toggleAyuda() {
+    document.getElementById("popup-ayuda").classList.toggle("activo");
+}
+
+// WhatsApp
+function enviarWhatsApp(producto){
+  let url = "https://wa.me/593959235294?text=" + encodeURIComponent("Estoy interesado en " + producto);
+  window.open(url,"_blank");
+}
+
+// Formulario contacto
+document.getElementById('whatsappForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  let nombre = document.getElementById('name').value.trim();
+  let celular = document.getElementById('celular').value.trim();
+  let mensaje = document.getElementById('mensaje').value.trim();
+  if(!/^\d{9,10}$/.test(celular)){
+    alert("Ingrese un número de celular válido (9 o 10 dígitos)");
+    return;
+  }
+  let waMsg = "Hola, soy "+nombre+". Necesito información de:"+mensaje+". Mi celular: "+celular;
+  let url = "https://wa.me/593959235294?text=" + encodeURIComponent(waMsg);
+  window.open(url,"_blank");
+});
+</script>
+
+<script>
+// Mostrar solo la sección correspondiente
+function mostrarSeccion(id) {
+  document.querySelectorAll('.seccion').forEach(s => s.classList.remove('active'));
+  const seccion = document.getElementById(id);
+  if (seccion) seccion.classList.add('active');
+}
+
+// Popup ayuda
+function toggleAyuda() { document.getElementById("popup-ayuda").classList.toggle("activo"); }
+
+
+</script>
+
+</body>
+</html>
